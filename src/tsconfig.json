@@ -1,4 +1,7 @@
 {
   "extends": "../tsconfig",
+  "compilerOptions": {
+    "types": []
+  },
   "exclude": ["node_modules", "**/__tests__"]
 }
