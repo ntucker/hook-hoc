@@ -1,0 +1,9 @@
+{
+  "extends": [
+    "plugin:@anansi/typescript"
+  ],
+  "rules": {
+    "@typescript-eslint/no-empty-function": "warn"
+  },
+  "parserOptions": { "project": "./tsconfig.json" }
+}

@@ -1,8 +1,7 @@
 module.exports = {
   roots: ['<rootDir>/src'],
   transform: {
-    // ts-jest needs the JS compiler API, which TypeScript 7 no longer ships
-    '^.+\\.tsx?$': ['ts-jest', { compiler: '@typescript/typescript6' }],
+    '^.+\\.tsx?$': 'ts-jest',
     '^.+\\.jsx?$': 'babel-jest',
   },
   testRegex: '(/__tests__/.*|(\\.|/)(test|spec))\\.tsx?$',
