@@ -26,6 +26,10 @@ jobs:
             - node_modules
           key: v2-dependencies-{{ checksum "yarn.lock" }}
 
+      # `typescript` is the TypeScript 6 JS API for tooling; tsc must be the native compiler
+      - run: yarn tsc -v | grep -q '^Version 7\.'
+      - run: yarn run typecheck
+
       # run tests!
       - run: yarn run lint src
       - run: yarn run test:ci
