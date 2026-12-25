@@ -2,7 +2,7 @@
 #
 # Check https://circleci.com/docs/2.0/language-javascript/ for more details
 #
-version: 2
+version: 2.1
 jobs:
   build:
     docker:
@@ -26,6 +26,10 @@ jobs:
             - node_modules
           key: v2-dependencies-{{ checksum "yarn.lock" }}
 
+      # `typescript` is the TypeScript 6 JS API for tooling; tsc must be the native compiler
+      - run: yarn tsc -v | grep -q '^Version 7\.'
+      - run: yarn run typecheck
+
       # run tests!
       - run: yarn run lint src
       - run: yarn run test:ci
@@ -37,7 +41,6 @@ jobs:
           command: 'if [ "$COVERALLS_REPO_TOKEN" != "" ]; then yarn run test:coverage --coverageReporters=text-lcov | yarn run coveralls; fi'
 
 workflows:
-  version: 2
   build:
     jobs:
       - build
