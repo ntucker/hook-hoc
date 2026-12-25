@@ -2,7 +2,7 @@
 #
 # Check https://circleci.com/docs/2.0/language-javascript/ for more details
 #
-version: 2
+version: 2.1
 jobs:
   build:
     docker:
@@ -41,7 +41,6 @@ jobs:
           command: 'if [ "$COVERALLS_REPO_TOKEN" != "" ]; then yarn run test:coverage --coverageReporters=text-lcov | yarn run coveralls; fi'
 
 workflows:
-  version: 2
   build:
     jobs:
       - build
